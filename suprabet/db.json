@@ -1,0 +1,37 @@
+{
+  "conquistas": [
+    {
+      "id": "c1",
+      "titulo": "Mestre do Zêro",
+      "descricao": "Perdeu 5 apostas seguidas.",
+      "icone": "ghost",
+      "preRequisitos": false
+    },
+    {
+      "id": "c2",
+      "titulo": "Pé de Coelho",
+      "descricao": "Ganhou uma aposta com odd maior que 5.0.",
+      "icone": "rabbit",
+      "preRequisitos": false
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin_supra",
+      "senha": "123",
+      "tipo": "ADMIN",
+      "email": "admin@suprabet.com"
+    },
+    {
+      "id": "2",
+      "username": "apostador_01",
+      "senha": "123",
+      "tipo": "USER",
+      "email": "jogador@gmail.com",
+      "saldo_ficticio": 500.00,
+      "conquistas_ids": [],
+      "vitorias": 0
+    }
+  ]
+}

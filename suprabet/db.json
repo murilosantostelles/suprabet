@@ -1,37 +1,65 @@
 {
-  "conquistas": [
-    {
-      "id": "c1",
-      "titulo": "Mestre do Zêro",
-      "descricao": "Perdeu 5 apostas seguidas.",
-      "icone": "ghost",
-      "preRequisitos": false
-    },
-    {
-      "id": "c2",
-      "titulo": "Pé de Coelho",
-      "descricao": "Ganhou uma aposta com odd maior que 5.0.",
-      "icone": "rabbit",
-      "preRequisitos": false
-    }
-  ],
   "users": [
     {
-      "id": "1",
-      "username": "admin_supra",
-      "senha": "123",
-      "tipo": "ADMIN",
-      "email": "admin@suprabet.com"
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@suprabet.com",
+      "password": "admin123",
+      "role": "admin",
+      "balance": 0
     },
     {
-      "id": "2",
-      "username": "apostador_01",
-      "senha": "123",
-      "tipo": "USER",
-      "email": "jogador@gmail.com",
-      "saldo_ficticio": 500.00,
-      "conquistas_ids": [],
-      "vitorias": 0
+      "id": 2,
+      "name": "João Silva",
+      "email": "joao@email.com",
+      "password": "123456",
+      "role": "user",
+      "balance": 1000
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Flamengo x Palmeiras",
+      "sport": "Futebol",
+      "date": "2025-06-10",
+      "status": "open",
+      "options": [
+        { "label": "Flamengo", "odd": 2.1 },
+        { "label": "Empate",   "odd": 3.0 },
+        { "label": "Palmeiras","odd": 1.8 }
+      ],
+      "result": null
+    }
+  ],
+  "bets": [
+    {
+      "id": 1,
+      "userId": 2,
+      "eventId": 1,
+      "option": "Flamengo",
+      "amount": 100,
+      "odd": 2.1,
+      "status": "pending",
+      "payout": null
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "key": "first_bet",
+      "title": "Primeira aposta",
+      "description": "Realize sua primeira aposta",
+      "icon": "🎯",
+      "requirement": 1
+    }
+  ],
+  "userAchievements": [
+    {
+      "id": 1,
+      "userId": 2,
+      "achievementId": 1,
+      "unlockedAt": "2025-06-01"
     }
   ]
 }

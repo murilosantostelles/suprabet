@@ -1,0 +1,53 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { AuthProvider } from "./context/AuthContext"
+import { UserProvider } from "./context/UserContext"
+import ProtectedRoute from "./components/ProtectedRoute"
+
+import Login from "./pages/auth/Login"
+import Register from "./pages/auth/Register"
+
+import AdminDashboard from "./pages/admin/AdminDashboard"
+import ManageEvents from "./pages/admin/ManageEvents"
+import EventResult from "./pages/admin/EventResult"
+
+import UserDashboard from "./pages/user/UserDashboard"
+import Events from "./pages/user/Events"
+import BetHistory from "./pages/user/BetHistory"
+import Ranking from "./pages/user/Ranking"
+import Achievements from "./pages/user/Achievements"
+
+import NotFound from "./pages/NotFound"
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <UserProvider>
+        <BrowserRouter>
+          <Routes>
+
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+
+            <Route element={<ProtectedRoute role="admin" />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/events" element={<ManageEvents />} />
+              <Route path="/admin/events/:id/result" element={<EventResult />} />
+            </Route>
+
+            <Route element={<ProtectedRoute role="user" />}>
+              <Route path="/dashboard" element={<UserDashboard />} />
+              <Route path="/events" element={<Events />} />
+              <Route path="/bets" element={<BetHistory />} />
+              <Route path="/ranking" element={<Ranking />} />
+              <Route path="/achievements" element={<Achievements />} />
+            </Route>
+
+            <Route path="*" element={<NotFound />} />
+
+          </Routes>
+        </BrowserRouter>
+      </UserProvider>
+    </AuthProvider>
+  )
+}

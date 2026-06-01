@@ -1,14 +1,14 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Admin",
       "email": "admin@suprabet.com",
       "password": "admin123",
       "role": "admin"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "João Silva",
       "email": "joao@email.com",
       "password": "123456",
@@ -18,22 +18,29 @@
   ],
   "events": [
     {
-      "id": 1,
-      "title": "Flamengo x Palmeiras",
+      "title": "Real x Barcelona",
       "sport": "Futebol",
-      "date": "2025-06-10",
-      "status": "open",
+      "date": "2026-06-01T16:59",
+      "status": "closed",
       "options": [
-        { "label": "Flamengo", "odd": 2.1 },
-        { "label": "Empate",   "odd": 3.0 },
-        { "label": "Palmeiras","odd": 1.8 }
+        {
+          "label": "+0.5 gols",
+          "odd": 1.3,
+          "status": "lost"
+        },
+        {
+          "label": "Real ganha",
+          "odd": 1.2,
+          "status": "lost"
+        }
       ],
-      "result": null
+      "result": "0-0",
+      "id": "WHTdRNHrKBA"
     }
   ],
   "bets": [
     {
-      "id": 1,
+      "id": "1",
       "userId": 2,
       "eventId": 1,
       "option": "Flamengo",
@@ -45,7 +52,7 @@
   ],
   "achievements": [
     {
-      "id": 1,
+      "id": "1",
       "key": "first_bet",
       "title": "Primeira aposta",
       "description": "Realize sua primeira aposta",
@@ -55,10 +62,11 @@
   ],
   "userAchievements": [
     {
-      "id": 1,
+      "id": "1",
       "userId": 2,
       "achievementId": 1,
       "unlockedAt": "2025-06-01"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

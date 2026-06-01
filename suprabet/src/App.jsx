@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import { AuthProvider } from "./context/AuthContext"
 import { UserProvider } from "./context/UserContext"
 import ProtectedRoute from "./components/ProtectedRoute"
+import UserLayout from "./components/UserLayout"
 
 import Login from "./pages/auth/Login"
 import Register from "./pages/auth/Register"
@@ -36,11 +37,13 @@ export default function App() {
             </Route>
 
             <Route element={<ProtectedRoute role="user" />}>
-              <Route path="/dashboard" element={<UserDashboard />} />
-              <Route path="/events" element={<Events />} />
-              <Route path="/bets" element={<BetHistory />} />
-              <Route path="/ranking" element={<Ranking />} />
-              <Route path="/achievements" element={<Achievements />} />
+              <Route element={<UserLayout />}>
+                <Route path="/dashboard" element={<UserDashboard />} />
+                <Route path="/events" element={<Events />} />
+                <Route path="/bets" element={<BetHistory />} />
+                <Route path="/ranking" element={<Ranking />} />
+                <Route path="/achievements" element={<Achievements />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<NotFound />} />

@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { useAuth } from "../context/AuthContext"
+import { useAuth } from "../../hooks/useAuth.jsx"
 import { useUser } from "../context/UserContext.jsx"
 import "./UserLayout.css"
 

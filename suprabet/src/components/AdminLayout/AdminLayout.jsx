@@ -5,7 +5,6 @@ import "./AdminLayout.css"
 
 export default function AdminLayout() {
   const { logout } = useAuth()
-  const { balance } = useUser()
   const navigate = useNavigate()
 
   function handleLogout() {

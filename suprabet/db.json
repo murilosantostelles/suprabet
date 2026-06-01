@@ -14,16 +14,30 @@
       "password": "123456",
       "role": "user",
       "balance": 1000000
+    },
+    {
+      "name": "Vinicius Raone dos Passos",
+      "email": "viniciusraone123@gmail.com",
+      "password": "1234566",
+      "role": "user",
+      "balance": 1000,
+      "id": "kOcBew4YkZI"
     }
   ],
   "events": [
     {
+<<<<<<< HEAD
       "title": "Real x Barcelona",
+=======
+      "id": "1",
+      "title": "Flamengo x Palmeiras",
+>>>>>>> main
       "sport": "Futebol",
       "date": "2026-06-01T16:59",
       "status": "closed",
       "options": [
         {
+<<<<<<< HEAD
           "label": "+0.5 gols",
           "odd": 1.3,
           "status": "lost"
@@ -32,6 +46,18 @@
           "label": "Real ganha",
           "odd": 1.2,
           "status": "lost"
+=======
+          "label": "Flamengo",
+          "odd": 2.1
+        },
+        {
+          "label": "Empate",
+          "odd": 3
+        },
+        {
+          "label": "Palmeiras",
+          "odd": 1.8
+>>>>>>> main
         }
       ],
       "result": "0-0",
@@ -67,6 +93,11 @@
       "achievementId": 1,
       "unlockedAt": "2025-06-01"
     }
+<<<<<<< HEAD
   ],
   "$schema": "./node_modules/json-server/schema.json"
+=======
+  ]
+
+>>>>>>> main
 }

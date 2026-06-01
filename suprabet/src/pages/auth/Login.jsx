@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { useAuth } from "../../context/AuthContext"
+import { useAuth } from "../../../hooks/useAuth"
 import "./Login.css"
 
 export default function Login() {
@@ -107,7 +107,6 @@ export default function Login() {
             className={`btn btn-primary btn-login ${loading ? "loading" : ""}`}
             disabled={loading}
           >
-            <div className="spinner" />
             <svg className="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
               <polyline points="10 17 15 12 10 7"/>

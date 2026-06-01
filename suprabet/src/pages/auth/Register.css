@@ -104,19 +104,13 @@
   padding: 13px;
 }
 
-.btn-register .spinner {
-  border-color: rgba(0,0,0,.2);
-  border-top-color: #0a0a0a;
-}
+
 
 .btn-register.loading .btn-text,
 .btn-register.loading .btn-icon {
   display: none;
 }
 
-.btn-register.loading .spinner {
-  display: block;
-}
 
 .register-login {
   margin-top: 1.25rem;

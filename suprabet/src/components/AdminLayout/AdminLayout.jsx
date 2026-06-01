@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { useAuth } from "../../hooks/useAuth"
+import { useAuth } from "../../context/AuthContext.jsx"
+import { useUser } from "../../context/UserContext.jsx"
 import "./AdminLayout.css"
 
 export default function AdminLayout() {
@@ -18,6 +19,9 @@ export default function AdminLayout() {
           <span className="header-logo">SupraBet Admin</span>
           <nav className="header-nav">
             <NavLink to="/admin/events" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-icon lucide-calendar">
+              <path d="M8 2v4"/><path d="M16 2v4"/>
+              <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
               Eventos
             </NavLink>
           </nav>

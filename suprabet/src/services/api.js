@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000"
+const BASE_URL = "http://localhost:7777"
 
 export async function getAll(resource) {
   const res = await fetch(`${BASE_URL}/${resource}`)

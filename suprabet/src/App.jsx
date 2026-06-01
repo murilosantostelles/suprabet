@@ -16,6 +16,7 @@ import BetHistory from "./pages/user/BetHistory"
 import Ranking from "./pages/user/Ranking"
 import Achievements from "./pages/user/Achievements"
 import UserLayout from "./components/UserLayout"
+import AdminLayout from "./components/AdminLayout"
 
 import NotFound from "./pages/NotFound"
 
@@ -31,9 +32,11 @@ export default function App() {
             <Route path="/register" element={<Register />} />
 
             <Route element={<ProtectedRoute role="admin" />}>
-              <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/admin/events" element={<ManageEvents />} />
-              <Route path="/admin/events/:id/result" element={<EventResult />} />
+              <Route element={<AdminLayout />}>
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/events" element={<ManageEvents />} />
+                <Route path="/admin/events/:id/result" element={<EventResult />} />
+              </Route>
             </Route>
 
             <Route element={<ProtectedRoute role="user" />}>

@@ -1,4 +1,6 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState } from "react"
+import { getAll } from "../services/api"
 
 const AuthContext = createContext()
 
@@ -6,8 +8,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
 
   async function login(email, password) {
-    const res = await fetch(`http://localhost:5173/users?email=${email}&password=${password}`)
-    const [found] = await res.json()
+    const users = await getAll("users")
+    const found = users.find(
+      u => u.email === email.trim() && u.password === password.trim()
+    )
     if (found) {
       setUser(found)
       return found.role
@@ -26,5 +30,6 @@ export function AuthProvider({ children }) {
   )
 }
 
-/* eslint-disable-next-line react-refresh/only-export-components */
-export const useAuth = () => useContext(AuthContext)
+export function useAuth() {
+  return useContext(AuthContext)
+}

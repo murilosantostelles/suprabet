@@ -51,19 +51,17 @@ export default function Login() {
       </div>
 
       <div className="card login-card">
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit}>
 
           <div className="form-group">
             <label htmlFor="email">Username</label>
             <input
               id="email"
               className="input"
-              type="email"
+              type="text"
               placeholder="Enter your username"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              required
-              autoComplete="email"
             />
           </div>
 
@@ -77,8 +75,6 @@ export default function Login() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                required
-                autoComplete="current-password"
               />
               <button
                 type="button"
@@ -109,7 +105,7 @@ export default function Login() {
           <button
             type="submit"
             className={`btn btn-primary btn-login ${loading ? "loading" : ""}`}
-            disabled={loading || !email || !password}
+            disabled={loading}
           >
             <div className="spinner" />
             <svg className="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

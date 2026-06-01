@@ -1,0 +1,167 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+.register-header {
+  text-align: center;
+}
+
+.register-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #39ff14 0%, #00e5ff 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -.5px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.register-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.register-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap .input {
+  padding-right: 40px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.toggle-pass:hover {
+  color: var(--text);
+}
+
+.error-msg {
+  font-size: 13px;
+  color: var(--error);
+  background: rgba(248, 81, 73, 0.08);
+  border: 1px solid rgba(248, 81, 73, 0.25);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 1.25rem;
+  display: none;
+  text-align: center;
+}
+
+.error-msg.visible {
+  display: block;
+  animation: shake .3s ease;
+}
+
+.btn-register {
+  width: 100%;
+  font-size: 15px;
+  padding: 13px;
+}
+
+.btn-register .spinner {
+  border-color: rgba(0,0,0,.2);
+  border-top-color: #0a0a0a;
+}
+
+.btn-register.loading .btn-text,
+.btn-register.loading .btn-icon {
+  display: none;
+}
+
+.btn-register.loading .spinner {
+  display: block;
+}
+
+.register-login {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.register-login button {
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .15s;
+}
+
+.register-login button:hover {
+  text-decoration-color: var(--green);
+}
+
+.register-footer {
+  text-align: center;
+}
+
+.register-footer p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 420px) {
+  .register-header h1 {
+    font-size: 38px;
+  }
+
+  .register-card {
+    padding: 1.5rem;
+  }
+}

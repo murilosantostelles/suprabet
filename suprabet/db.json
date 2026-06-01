@@ -5,8 +5,7 @@
       "name": "Admin",
       "email": "admin@suprabet.com",
       "password": "admin123",
-      "role": "admin",
-      "balance": 0
+      "role": "admin"
     },
     {
       "id": 2,
@@ -14,7 +13,7 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 1000
+      "balance": 1000000
     }
   ],
   "events": [

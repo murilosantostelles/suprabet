@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import { useAuth } from "./AuthContext"
+import { patch } from "../services/api"
 
 const UserContext = createContext()
 
@@ -12,11 +13,7 @@ export function UserProvider({ children }) {
   }, [user])
 
   async function updateBalance(newBalance) {
-    await fetch(`http://localhost:3000/users/${user.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ balance: newBalance }),
-    })
+    await patch("users", user.id, { balance: newBalance })
     setBalance(newBalance)
   }
 
@@ -27,4 +24,6 @@ export function UserProvider({ children }) {
   )
 }
 
-export const useUser = () => useContext(UserContext)
+export function useUser() {
+  return useContext(UserContext)
+}

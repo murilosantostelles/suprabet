@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  max-width: 1200px;
+  width: 100%;
 }
 
 .ranking-header h2 {
@@ -35,19 +35,15 @@
 }
 
 .ranking-table thead tr {
-  background: rgba(255,255,255,.03);
   border-bottom: 1px solid var(--border);
 }
 
 .ranking-table th {
-  padding: 14px 20px;
+  padding: 16px 24px;
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  white-space: nowrap;
+  color: var(--text);
 }
 
 .ranking-row {
@@ -72,18 +68,18 @@
 }
 
 .ranking-table td {
-  padding: 16px 20px;
-  font-size: 14px;
+  padding: 20px 24px;
+  font-size: 15px;
   color: var(--text);
   vertical-align: middle;
 }
 
 .rank-cell {
-  width: 60px;
+  width: 80px;
 }
 
 .medal {
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .rank-number {
@@ -100,14 +96,15 @@
 
 .player-name {
   font-weight: 500;
+  font-size: 15px;
 }
 
 .you-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   background: rgba(57, 255, 20, 0.15);
   color: var(--green);
@@ -117,20 +114,20 @@
 .level-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   border: 1px solid;
 }
 
 .center-cell {
-  text-align: left;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .winrate-cell {
   font-weight: 600;
+  font-size: 15px;
 }
 
 .winrate-cell.high { color: var(--green); }
@@ -139,6 +136,7 @@
 
 .profit-cell {
   font-weight: 600;
+  font-size: 15px;
 }
 
 .profit-cell.positive { color: var(--green); }
@@ -153,38 +151,39 @@
 .stat-card {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.25rem;
+  padding: 1.5rem;
 }
 
 .stat-icon {
-  font-size: 28px;
+  font-size: 32px;
   flex-shrink: 0;
-  margin-top: 2px;
 }
 
 .stat-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .stat-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: .05em;
+  letter-spacing: .08em;
 }
 
 .stat-value {
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
 .stat-desc {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
+  margin-top: 2px;
 }
 
 @media (max-width: 768px) {
@@ -194,6 +193,7 @@
 
   .ranking-table th,
   .ranking-table td {
-    padding: 12px 12px;
+    padding: 14px 14px;
+    font-size: 13px;
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useAuth } from "../../context/AuthContext"
+import { getAll } from "../../services/api"
 import "./Ranking.css"
 
 const LEVELS = [
@@ -20,9 +21,9 @@ function getNextLevel(balance) {
 }
 
 function getMedal(rank) {
-  if (rank === 1) return { icon: "🏆", color: "#f59e0b" }
-  if (rank === 2) return { icon: "🥈", color: "#94a3b8" }
-  if (rank === 3) return { icon: "🥉", color: "#b45309" }
+  if (rank === 1) return "🏆"
+  if (rank === 2) return "🥈"
+  if (rank === 3) return "🥉"
   return null
 }
 
@@ -34,13 +35,12 @@ export default function Ranking() {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch("http://localhost:3000/users")
-        const data = await res.json()
+        const [users, bets] = await Promise.all([
+          getAll("users"),
+          getAll("bets"),
+        ])
 
-        const betsRes = await fetch("http://localhost:3000/bets")
-        const bets = await betsRes.json()
-
-        const ranked = data
+        const ranked = users
           .filter(u => u.role === "user")
           .map(u => {
             const userBets  = bets.filter(b => b.userId === u.id)
@@ -78,7 +78,7 @@ export default function Ranking() {
 
       <div className="ranking-header">
         <h2>Leaderboard</h2>
-        <p>See how you stack up against other players</p>
+        <p>Veja como você se compara com outros jogadores</p>
       </div>
 
       <div className="card ranking-table-card">
@@ -86,31 +86,31 @@ export default function Ranking() {
           <thead>
             <tr>
               <th>Rank</th>
-              <th>Player</th>
-              <th>Level</th>
-              <th>Total Bets</th>
-              <th>Win Rate</th>
-              <th>Net Profit</th>
+              <th>Jogador</th>
+              <th>Nível</th>
+              <th>Total de Apostas</th>
+              <th>Taxa de Vitória</th>
+              <th>Lucro Líquido</th>
             </tr>
           </thead>
           <tbody>
             {players.map((player, idx) => {
-              const rank    = idx + 1
-              const medal   = getMedal(rank)
-              const level   = getLevel(player.balance)
-              const isMe    = player.id === user?.id
+              const rank  = idx + 1
+              const medal = getMedal(rank)
+              const level = getLevel(player.balance)
+              const isMe  = player.id === user?.id
 
               return (
                 <tr key={player.id} className={isMe ? "ranking-row my-row" : "ranking-row"}>
                   <td className="rank-cell">
                     {medal
-                      ? <span className="medal" style={{ color: medal.color }}>{medal.icon}</span>
+                      ? <span className="medal">{medal}</span>
                       : <span className="rank-number">{rank}</span>
                     }
                   </td>
                   <td className="player-cell">
-                    <span className="player-name">{player.name}</span>
-                    {isMe && <span className="you-badge">You</span>}
+                    <span className="player-name">{isMe ? "Você" : player.name}</span>
+                    {isMe && <span className="you-badge">Você</span>}
                   </td>
                   <td>
                     <span className="level-badge" style={{ color: level.color, borderColor: `${level.color}40`, background: `${level.color}15` }}>
@@ -134,27 +134,27 @@ export default function Ranking() {
       {currentPlayer && (
         <div className="ranking-stats">
           <div className="card stat-card">
-            <div className="stat-icon" style={{ color: "#f59e0b" }}>🏆</div>
+            <div className="stat-icon">🏆</div>
             <div className="stat-body">
-              <span className="stat-title">Your Rank</span>
+              <span className="stat-title">Sua Posição</span>
               <span className="stat-value" style={{ color: "var(--green)" }}>#{currentRank}</span>
-              <span className="stat-desc">Keep climbing the leaderboard!</span>
+              <span className="stat-desc">Continue subindo no ranking!</span>
             </div>
           </div>
 
           <div className="card stat-card">
-            <div className="stat-icon" style={{ color: "#00e5ff" }}>🥈</div>
+            <div className="stat-icon">🥈</div>
             <div className="stat-body">
-              <span className="stat-title">Win Rate</span>
+              <span className="stat-title">Taxa de Vitória</span>
               <span className="stat-value" style={{ color: "var(--green)" }}>{currentPlayer.winRate}%</span>
-              <span className="stat-desc">Above average performance</span>
+              <span className="stat-desc">Desempenho acima da média</span>
             </div>
           </div>
 
           <div className="card stat-card">
-            <div className="stat-icon" style={{ color: currentLevel?.color }}>🎖️</div>
+            <div className="stat-icon">🎖️</div>
             <div className="stat-body">
-              <span className="stat-title">Current Level</span>
+              <span className="stat-title">Nível Atual</span>
               <span className="stat-value" style={{ color: currentLevel?.color }}>{currentLevel?.name}</span>
               <span className="stat-desc">
                 {nextLevel

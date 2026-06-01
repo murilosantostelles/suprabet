@@ -91,20 +91,12 @@
   padding: 13px;
 }
 
-.btn-login .spinner {
-  border-top-color: #0a0a0a;
-  border-color: rgba(0,0,0,.2);
-  border-top-color: #0a0a0a;
-}
 
 .btn-login.loading .btn-text,
 .btn-login.loading .btn-icon {
   display: none;
 }
 
-.btn-login.loading .spinner {
-  display: block;
-}
 
 .demo-info {
   margin-top: 1.5rem;

@@ -1,18 +1,19 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { getAll, post } from "../../services/api"
 import "./Register.css"
 
 export default function Register() {
   const navigate = useNavigate()
 
-  const [name,      setName]      = useState("")
-  const [email,     setEmail]     = useState("")
-  const [password,  setPassword]  = useState("")
-  const [confirm,   setConfirm]   = useState("")
-  const [showPass,  setShowPass]  = useState(false)
-  const [showConf,  setShowConf]  = useState(false)
-  const [error,     setError]     = useState("")
-  const [loading,   setLoading]   = useState(false)
+  const [name,     setName]     = useState("")
+  const [email,    setEmail]    = useState("")
+  const [password, setPassword] = useState("")
+  const [confirm,  setConfirm]  = useState("")
+  const [showPass, setShowPass] = useState(false)
+  const [showConf, setShowConf] = useState(false)
+  const [error,    setError]    = useState("")
+  const [loading,  setLoading]  = useState(false)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -31,24 +32,20 @@ export default function Register() {
     setLoading(true)
 
     try {
-      const checkRes = await fetch(`http://localhost:5173/users?email=${email}`)
-      const existing = await checkRes.json()
+      const users = await getAll("users")
+      const existing = users.find(u => u.email === email.trim())
 
-      if (existing.length > 0) {
+      if (existing) {
         setError("Este e-mail já está cadastrado.")
         return
       }
 
-      await fetch("http://localhost:5173/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          password,
-          role: "user",
-          balance: 1000,
-        }),
+      await post("users", {
+        name: name.trim(),
+        email: email.trim(),
+        password: password.trim(),
+        role: "user",
+        balance: 1000,
       })
 
       navigate("/login")
@@ -64,7 +61,7 @@ export default function Register() {
 
       <div className="register-header">
         <h1>SupraBet</h1>
-        <p>Academic Sports Betting Simulation</p>
+        <p>Simulação de Apostas Esportivas Acadêmicas</p>
       </div>
 
       <div className="card register-card">
@@ -82,7 +79,6 @@ export default function Register() {
               placeholder="Seu nome completo"
               value={name}
               onChange={e => setName(e.target.value)}
-              required
             />
           </div>
 
@@ -91,11 +87,10 @@ export default function Register() {
             <input
               id="email"
               className="input"
-              type="email"
+              type="text"
               placeholder="seu@email.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              required
               autoComplete="email"
             />
           </div>
@@ -110,7 +105,6 @@ export default function Register() {
                 placeholder="Mínimo 6 caracteres"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                required
                 autoComplete="new-password"
               />
               <button
@@ -145,7 +139,6 @@ export default function Register() {
                 placeholder="Repita a senha"
                 value={confirm}
                 onChange={e => setConfirm(e.target.value)}
-                required
                 autoComplete="new-password"
               />
               <button
@@ -177,9 +170,8 @@ export default function Register() {
           <button
             type="submit"
             className={`btn btn-primary btn-register ${loading ? "loading" : ""}`}
-            disabled={loading || !name || !email || !password || !confirm}
+            disabled={loading}
           >
-            <div className="spinner" />
             <svg className="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/>
@@ -199,8 +191,8 @@ export default function Register() {
 
       <div className="register-footer">
         <p>
-          This is a simulation platform for educational purposes only.<br />
-          No real money is involved.
+          Esta é uma plataforma de simulação para fins educacionais apenas.<br />
+          Nenhum dinheiro real está envolvido.
         </p>
       </div>
 

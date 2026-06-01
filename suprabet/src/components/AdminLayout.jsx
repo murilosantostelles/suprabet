@@ -1,11 +1,9 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { useAuth } from "../context/AuthContext.jsx"
-import { useUser } from "../context/UserContext.jsx"
+import { useAuth } from "../hooks/useAuth"
 import "./AdminLayout.css"
 
 export default function AdminLayout() {
   const { logout } = useAuth()
-  const { balance } = useUser()
   const navigate = useNavigate()
 
   function handleLogout() {

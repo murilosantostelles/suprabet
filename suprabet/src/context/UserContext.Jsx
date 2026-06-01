@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "../hooks/useAuth"
 import { patch } from "../services/api"
 
 const UserContext = createContext()

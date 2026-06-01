@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:7777"
+const BASE_URL = import.meta.env.VITE_API_URL
 
 export async function getAll(resource) {
   const res = await fetch(`${BASE_URL}/${resource}`)

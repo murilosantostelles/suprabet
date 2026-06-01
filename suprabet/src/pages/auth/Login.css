@@ -15,7 +15,7 @@
 .login-header h1 {
   font-size: 48px;
   font-weight: 700;
-  background: linear-gradient(90deg, #00e5ff 0%, #39ff14 70%);
+  background: linear-gradient(90deg, #39ff14 0%,  #00e5ff 70%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

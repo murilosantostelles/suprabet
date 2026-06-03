@@ -10,7 +10,6 @@ import ManageEvents from "./pages/admin/ManageEvents"
 import EventResult from "./pages/admin/EventResult"
 
 import UserDashboard from "./pages/user/UserDashboard"
-import Events from "./pages/user/Events"
 import BetHistory from "./pages/user/BetHistory"
 import Ranking from "./pages/user/Ranking"
 import Achievements from "./pages/user/Achievements"
@@ -41,7 +40,6 @@ export default function App() {
             <Route element={<ProtectedRoute role="user" />}>
               <Route element={<UserLayout />}>
                 <Route path="/dashboard" element={<UserDashboard />} />
-                <Route path="/events" element={<Events />} />
                 <Route path="/bets" element={<BetHistory />} />
                 <Route path="/ranking" element={<Ranking />} />
                 <Route path="/achievements" element={<Achievements />} />

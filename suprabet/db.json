@@ -14,7 +14,7 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 1000000
+      "balance": 999990
     },
     {
       "name": "Vinicius Raone dos Passos",
@@ -50,6 +50,81 @@
         }
       ],
       "result": "0-0"
+    },
+    {
+      "title": "Botafogo x Psg",
+      "sport": "Futebol",
+      "date": "2026-06-05T00:00",
+      "status": "open",
+      "options": [
+        {
+          "label": "Botafogo vence",
+          "odd": 10.5,
+          "status": "pending"
+        },
+        {
+          "label": "Psg vence",
+          "odd": 1.1,
+          "status": "pending"
+        },
+        {
+          "label": "Mais de 2.5 gols",
+          "odd": 3.1,
+          "status": "pending"
+        }
+      ],
+      "result": null,
+      "id": "TForFwwvTNc"
+    },
+    {
+      "title": "Brasil x Egito",
+      "sport": "Futebol",
+      "date": "2026-06-06T19:00",
+      "status": "open",
+      "options": [
+        {
+          "label": "Brasil vence",
+          "odd": 1.21,
+          "status": "pending"
+        },
+        {
+          "label": "Egito vence",
+          "odd": 5.35,
+          "status": "pending"
+        },
+        {
+          "label": "Empate",
+          "odd": 5.2,
+          "status": "pending"
+        },
+        {
+          "label": "Vinícius Jr - FInalizar a qualquer momento",
+          "odd": 1.12,
+          "status": "pending"
+        }
+      ],
+      "result": null,
+      "id": "8qJseY2ZI5I"
+    },
+    {
+      "title": "João Fonseca x Djokovic",
+      "sport": "Tênis",
+      "date": "2026-06-06T19:30",
+      "status": "open",
+      "options": [
+        {
+          "label": "João Fonseca Vence",
+          "odd": 4.2,
+          "status": "pending"
+        },
+        {
+          "label": "Djokovic Vence",
+          "odd": 1.55,
+          "status": "pending"
+        }
+      ],
+      "result": null,
+      "id": "Vr9Cj7rNRys"
     }
   ],
   "bets": [
@@ -62,6 +137,17 @@
       "odd": 2.1,
       "status": "pending",
       "payout": null
+    },
+    {
+      "userId": "2",
+      "eventId": "8qJseY2ZI5I",
+      "option": "Brasil vence",
+      "odd": 1.21,
+      "amount": 10,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-03T19:22:42.629Z",
+      "id": "cBwVSXTSNys"
     }
   ],
   "achievements": [

@@ -35,15 +35,18 @@
       "options": [
         {
           "label": "Flamengo",
-          "odd": 2.1
+          "odd": 2.1,
+          "status": "pending"
         },
         {
           "label": "Empate",
-          "odd": 3
+          "odd": 3,
+          "status": "won"
         },
         {
           "label": "Palmeiras",
-          "odd": 1.8
+          "odd": 1.8,
+          "status": "pending"
         }
       ],
       "result": "0-0"
@@ -78,5 +81,6 @@
       "achievementId": "1",
       "unlockedAt": "2025-06-01"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,27 +1,40 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 import { getOpenEvents, getAvailableSports } from "../../services/eventsService";
 import "./UserDashboard.css"
 
 export default function UserDashboard() {
   const [eventos, setEventos] = useState([])
+  const [esportes, setEsportes] = useState([])
+  const [esporteSelecionado, setEsporteSelecionado] = useState("Todos")
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(null)
 
   useEffect(() => {
-    carregarEventos()
+    carregarDados()
   }, [])
 
-  async function carregarEventos() {
+  async function carregarDados() {
     try {
       setCarregando(true)
-      const eventosAbertos = await getOpenEvents()
+      const [eventosAbertos, listaSportes] = await Promise.all([
+        getOpenEvents(),
+        getAvailableSports(),
+      ])
       setEventos(eventosAbertos)
+      setEsportes(listaSportes)
     } catch {
       setErro("Não foi possível carregar os eventos. Tente novamente.")
     } finally {
       setCarregando(false)
     }
   }
+
+  const eventosFiltrados =
+    esporteSelecionado === "Todos"
+      ? eventos
+      : eventos.filter(
+        (e) => e.sport.toLowerCase() === esporteSelecionado.toLowerCase()
+      )
 
   function formatarData(dataStr) {
     const data = new Date(dataStr)
@@ -41,6 +54,18 @@ export default function UserDashboard() {
         <p className="dashboard-subtitulo">Faça suas apostas nas partidas disponíveis</p>
       </div>
 
+      <div className="filtro-esportes">
+        {esportes.map((esporte) => (
+          <button
+            key={esporte}
+            className={`filtro-btn ${esporteSelecionado === esporte ? "ativo" : ""}`}
+            onClick={() => setEsporteSelecionado(esporte)}
+          >
+            {esporte}
+          </button>
+        ))}
+      </div>
+
       {carregando && (
         <div className="estado-centro">
           <p className="estado-texto">Carregando partidas...</p>
@@ -50,19 +75,19 @@ export default function UserDashboard() {
       {erro && (
         <div className="estado-centro">
           <p className="estado-erro">{erro}</p>
-          <button className="btn-tentar" onClick={carregarEventos}>Tentar novamente</button>
+          <button className="btn-tentar" onClick={carregarDados}>Tentar novamente</button>
         </div>
       )}
 
-      {!carregando && !erro && eventos.length === 0 && (
+      {!carregando && !erro && eventosFiltrados.length === 0 && (
         <div className="estado-centro">
           <p className="estado-texto">Nenhuma partida disponível no momento.</p>
         </div>
       )}
 
-      {!carregando && !erro && eventos.length > 0 && (
+      {!carregando && !erro && eventosFiltrados.length > 0 && (
         <div className="eventos-grid">
-          {eventos.map((evento) => (
+          {eventosFiltrados.map((evento) => (
             <div key={evento.id} className="evento-card">
               <div className="evento-card-header">
                 <span className="badge-esporte">{evento.sport}</span>

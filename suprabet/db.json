@@ -14,7 +14,8 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 999990
+      "balance": 1000,
+      "saldo_ficticio": 1000
     },
     {
       "name": "Vinicius Raone dos Passos",
@@ -22,7 +23,8 @@
       "password": "1234566",
       "role": "user",
       "balance": 1000,
-      "id": "kOcBew4YkZI"
+      "id": "kOcBew4YkZI",
+      "saldo_ficticio": 1000
     }
   ],
   "events": [

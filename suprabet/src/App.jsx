@@ -17,7 +17,7 @@ import UserLayout from "./components/UserLayout"
 import AdminLayout from "./components/AdminLayout/AdminLayout"
 
 import ManageUsers from "./pages/admin/ManageUsers"
-<Route path="/admin/users" element={<ManageUsers />} />
+
 
 
 import NotFound from "./pages/NotFound"
@@ -38,6 +38,7 @@ export default function App() {
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/admin/events" element={<ManageEvents />} />
                 <Route path="/admin/events/:id/result" element={<EventResult />} />
+                <Route path="/admin/users" element={<ManageUsers />} />
               </Route>
             </Route>
 

@@ -25,9 +25,9 @@ export default function ManageUsers() {
   async function handleResetBalance(id) {
     setResettingId(id)
     try {
-      await patch("users", id, { balance: 1000 })
+      await patch("users", id, { saldo_ficticio: 1000 })
       setUsers(prev =>
-        prev.map(user => (user.id === id ? { ...user, balance: 1000 } : user))
+        prev.map(user => (user.id === id ? { ...user, saldo_ficticio: 1000 } : user))
       )
     } catch (error) {
       console.error("Erro ao resetar saldo:", error)
@@ -65,7 +65,7 @@ export default function ManageUsers() {
                 <td>{user.name || user.email}</td>
                 <td>{user.email}</td>
                 <td>
-                  R$ {Number(user.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                  R$ {Number(user.saldo_ficticio ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
                 </td>
                 <td>
                   <span className={`status status-${user.role === "admin" ? "admin" : "active"}`}>

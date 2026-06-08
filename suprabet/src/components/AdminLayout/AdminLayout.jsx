@@ -24,6 +24,10 @@ export default function AdminLayout() {
               <rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
               Eventos
             </NavLink>
+            <NavLink to="/admin/users" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                Usuários
+            </NavLink>
+
           </nav>
         </div>
 

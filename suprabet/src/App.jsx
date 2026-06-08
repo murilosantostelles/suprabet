@@ -16,6 +16,10 @@ import Achievements from "./pages/user/Achievements"
 import UserLayout from "./components/UserLayout"
 import AdminLayout from "./components/AdminLayout/AdminLayout"
 
+import ManageUsers from "./pages/admin/ManageUsers"
+<Route path="/admin/users" element={<ManageUsers />} />
+
+
 import NotFound from "./pages/NotFound"
 
 export default function App() {

@@ -25,9 +25,9 @@ export default function ManageUsers() {
   async function handleResetBalance(id) {
     setResettingId(id)
     try {
-      await patch("users", id, { saldo_ficticio: 1000 })
+      await patch("users", id, { saldo_ficticio: 0 })
       setUsers(prev =>
-        prev.map(user => (user.id === id ? { ...user, saldo_ficticio: 1000 } : user))
+        prev.map(user => (user.id === id ? { ...user, saldo_ficticio: 0 } : user))
       )
     } catch (error) {
       console.error("Erro ao resetar saldo:", error)

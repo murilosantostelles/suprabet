@@ -14,7 +14,8 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 700
+      "balance": 979978,
+      "saldo_ficticio": 0
     },
     {
       "name": "Vinicius Raone dos Passos",
@@ -55,25 +56,25 @@
       "title": "Botafogo x Psg",
       "sport": "Futebol",
       "date": "2026-06-05T00:00",
-      "status": "open",
+      "status": "closed",
       "options": [
         {
           "label": "Botafogo vence",
           "odd": 10.5,
-          "status": "pending"
+          "status": "won"
         },
         {
           "label": "Psg vence",
           "odd": 1.1,
-          "status": "pending"
+          "status": "lost"
         },
         {
           "label": "Mais de 2.5 gols",
           "odd": 3.1,
-          "status": "pending"
+          "status": "won"
         }
       ],
-      "result": null,
+      "result": "3-0",
       "id": "TForFwwvTNc"
     },
     {
@@ -151,36 +152,47 @@
     },
     {
       "userId": "2",
-      "eventId": "TForFwwvTNc",
-      "option": "Botafogo vence",
-      "odd": 10.5,
-      "amount": 1,
+      "eventId": "wkwVjdhlneU",
+      "option": "aaaaa",
+      "odd": 2,
+      "amount": 2,
       "status": "pending",
       "payout": null,
-      "createdAt": "2026-06-08T14:56:42.427Z",
-      "id": "3Q-hkFjUSiE"
+      "createdAt": "2026-06-09T16:42:45.413Z",
+      "id": "DmpsBvctveM"
     },
     {
       "userId": "2",
-      "eventId": "TForFwwvTNc",
-      "option": "Botafogo vence",
-      "odd": 10.5,
-      "amount": 1,
+      "eventId": "wkwVjdhlneU",
+      "option": "aaaaa",
+      "odd": 2,
+      "amount": 10,
       "status": "pending",
       "payout": null,
-      "createdAt": "2026-06-08T14:56:43.539Z",
-      "id": "5_P2GWrvT_0"
+      "createdAt": "2026-06-09T16:43:00.064Z",
+      "id": "gsFgbQ6ffj0"
     },
     {
       "userId": "2",
-      "eventId": "TForFwwvTNc",
-      "option": "Botafogo vence",
-      "odd": 10.5,
-      "amount": 1,
+      "eventId": "Vr9Cj7rNRys",
+      "option": "João Fonseca Vence",
+      "odd": 4.2,
+      "amount": 10000,
       "status": "pending",
       "payout": null,
-      "createdAt": "2026-06-09T16:37:22.896Z",
-      "id": "IfjZTdbvxBY"
+      "createdAt": "2026-06-09T16:56:14.887Z",
+      "id": "7w8PPswGzlg"
+    },
+    {
+      "userId": "2",
+      "eventId": "Vr9Cj7rNRys",
+      "option": "João Fonseca Vence",
+      "odd": 4.2,
+      "amount": 10000,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-09T16:56:16.173Z",
+      "id": "3tYeDxqD4R0"
     }
   ],
   "achievements": [

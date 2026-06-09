@@ -17,6 +17,8 @@ import UserLayout from "./components/UserLayout"
 import AdminLayout from "./components/AdminLayout/AdminLayout"
 
 import ManageUsers from "./pages/admin/ManageUsers"
+import Statistics from "./pages/admin/Statistics"
+
 
 
 
@@ -39,12 +41,14 @@ export default function App() {
                 <Route path="/admin/events" element={<ManageEvents />} />
                 <Route path="/admin/events/:id/result" element={<EventResult />} />
                 <Route path="/admin/users" element={<ManageUsers />} />
+                <Route path="/admin/statistics" element={<Statistics />} />
               </Route>
             </Route>
 
             <Route element={<ProtectedRoute role="user" />}>
               <Route element={<UserLayout />}>
                 <Route path="/dashboard" element={<UserDashboard />} />
+                <Route path="/events" element={<Events />} />
                 <Route path="/bets" element={<BetHistory />} />
                 <Route path="/ranking" element={<Ranking />} />
                 <Route path="/achievements" element={<Achievements />} />

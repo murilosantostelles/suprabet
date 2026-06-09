@@ -27,6 +27,9 @@ export default function AdminLayout() {
             <NavLink to="/admin/users" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                 Usuários
             </NavLink>
+            <NavLink to="/admin/Statistics" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                Estatisticas
+            </NavLink>
 
           </nav>
         </div>

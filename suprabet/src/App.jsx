@@ -15,6 +15,7 @@ import Ranking from "./pages/user/Ranking"
 import Achievements from "./pages/user/Achievements"
 import UserLayout from "./components/UserLayout"
 import AdminLayout from "./components/AdminLayout/AdminLayout"
+import Events from "./components/AdminLayout/Events"
 
 import ManageUsers from "./pages/admin/ManageUsers"
 import Statistics from "./pages/admin/Statistics"

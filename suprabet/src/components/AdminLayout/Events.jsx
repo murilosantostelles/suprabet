@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { getAll } from "../../services/api"
-import "./Events.css"
+
 
 export default function Events() {
   const [events, setEvents] = useState([])

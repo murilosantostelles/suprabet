@@ -56,19 +56,15 @@ export default function ManageUsers() {
     }
   }
 
-  async function handleAumentar(user) {
-    abrirEditar(user, "aumentar")
+  async function handleEditar(user) {
+    abrirEditar(user, "editar")
   }
 
-  async function handleDiminuir(user) {
-    abrirEditar(user, "diminuir")
-  }
-
-  async function handleResetar(userId, currentBalance) {
+  async function handleResetar(userId) {
     try {
-      await patch("users", userId, { balance: 1000 })
+      await patch("users", userId, { balance: 0 })
       setUsers(prev =>
-        prev.map(user => (user.id === userId ? { ...user, balance: 1000 } : user))
+        prev.map(user => (user.id === userId ? { ...user, balance: 0 } : user))
       )
     } catch (error) {
       console.error("Erro ao resetar saldo:", error)
@@ -83,7 +79,7 @@ export default function ManageUsers() {
       <div className="page-header">
         <div className="page-header-content">
           <h1>Gerenciamento de Jogadores</h1>
-          <p>Controle total dos saldos dos usuários - aumentar, diminuir ou resetar.</p>
+          <p>Controle total dos saldos dos usuários - editar ou resetar para zero.</p>
         </div>
       </div>
 
@@ -141,26 +137,18 @@ export default function ManageUsers() {
                   ) : (
                     <div style={{ display: "flex", gap: "5px" }}>
                       <button
-                        className="btn btn-success btn-small"
+                        className="btn btn-primary btn-small"
                         disabled={user.role === "admin"}
-                        onClick={() => handleAumentar(user)}
-                        title="Aumentar saldo"
+                        onClick={() => handleEditar(user)}
+                        title="Editar saldo"
                       >
-                        +
-                      </button>
-                      <button
-                        className="btn btn-warning btn-small"
-                        disabled={user.role === "admin"}
-                        onClick={() => handleDiminuir(user)}
-                        title="Diminuir saldo"
-                      >
-                        -
+                        Editar
                       </button>
                       <button
                         className="btn btn-secondary btn-small"
                         disabled={user.role === "admin"}
-                        onClick={() => handleResetar(user.id, user.balance)}
-                        title="Resetar para 1000"
+                        onClick={() => handleResetar(user.id)}
+                        title="Resetar para 0"
                       >
                         Reset
                       </button>

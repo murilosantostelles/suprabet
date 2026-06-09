@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { getById, patch } from "../../services/api"
+import { getById, patch, getAll } from "../../services/api"
+import { processEventBets, updateUserBalance } from "../../services/betsServices"
 import "./admin.css"
 
 export default function EventResult() {
@@ -33,12 +34,31 @@ export default function EventResult() {
         status: "closed",
         result: winnerLabel,
       })
-      setEvent(prev => ({
-        ...prev,
+      
+      const updatedEvent = {
+        ...event,
         status: "closed",
         result: winnerLabel,
+      }
+      
+      const updatedOptions = event.options.map(option => ({
+        ...option,
+        status: option.label === winnerLabel ? "won" : "lost"
       }))
+      updatedEvent.options = updatedOptions
+      
+      setEvent(updatedEvent)
       setSelectedResult(winnerLabel)
+      
+      await processEventBets(id, updatedOptions)
+      
+      const allBets = await getAll("bets")
+      const eventBets = allBets.filter(bet => bet.eventId === id)
+      const userIds = [...new Set(eventBets.map(bet => bet.userId))]
+      
+      for (const userId of userIds) {
+        await updateUserBalance(userId)
+      }
     } catch (error) {
       console.error("Erro ao finalizar evento:", error)
     }

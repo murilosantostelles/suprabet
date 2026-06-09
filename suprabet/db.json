@@ -6,7 +6,7 @@
       "email": "admin@suprabet.com",
       "password": "admin123",
       "role": "admin",
-      "balance": 0
+      "balance": 1000
     },
     {
       "id": "2",
@@ -14,8 +14,7 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 999990,
-      "saldo_ficticio": 0
+      "balance": 700
     },
     {
       "name": "Vinicius Raone dos Passos",
@@ -149,6 +148,39 @@
       "payout": null,
       "createdAt": "2026-06-03T19:22:42.629Z",
       "id": "cBwVSXTSNys"
+    },
+    {
+      "userId": "2",
+      "eventId": "TForFwwvTNc",
+      "option": "Botafogo vence",
+      "odd": 10.5,
+      "amount": 1,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-08T14:56:42.427Z",
+      "id": "3Q-hkFjUSiE"
+    },
+    {
+      "userId": "2",
+      "eventId": "TForFwwvTNc",
+      "option": "Botafogo vence",
+      "odd": 10.5,
+      "amount": 1,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-08T14:56:43.539Z",
+      "id": "5_P2GWrvT_0"
+    },
+    {
+      "userId": "2",
+      "eventId": "TForFwwvTNc",
+      "option": "Botafogo vence",
+      "odd": 10.5,
+      "amount": 1,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-09T16:37:22.896Z",
+      "id": "IfjZTdbvxBY"
     }
   ],
   "achievements": [

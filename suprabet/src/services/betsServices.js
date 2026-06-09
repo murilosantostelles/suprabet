@@ -22,9 +22,7 @@ export async function placeBet({ userId, eventId, option, odd, amount, updateBal
         createdAt: new Date().toISOString(),
     }
 
-
     const betSalva = await post("bets", novaBet)
-
 
     const novoSaldo = currentBalance - amount
     await updateBalance(novoSaldo)
@@ -44,4 +42,51 @@ export function calcularResumo(bets) {
     const lucroLiquido = totalGanho - totalPerdido
 
     return { totalApostado, totalGanho, totalPerdido, lucroLiquido }
+}
+
+export async function processEventBets(eventId, eventOptions) {
+    const allBets = await getAll("bets")
+    const eventBets = allBets.filter(bet => bet.eventId === eventId)
+
+    for (const bet of eventBets) {
+        const optionInfo = eventOptions.find(opt => opt.label === bet.option)
+
+        if (optionInfo) {
+            const newStatus = optionInfo.status
+            let payout = null
+
+            if (newStatus === "won") {
+                payout = bet.amount * bet.odd
+            }
+
+            await patch("bets", bet.id, {
+                status: newStatus,
+                payout: payout
+            })
+        }
+    }
+}
+
+export async function updateUserBalance(userId) {
+    const bets = await getAll("bets")
+    const userBets = bets.filter(bet => bet.userId === userId)
+
+    let totalGanho = 0
+    let totalPerdido = 0
+
+    for (const bet of userBets) {
+        if (bet.status === "won" && bet.payout) {
+            totalGanho += bet.payout
+        } else if (bet.status === "lost") {
+            totalPerdido += bet.amount
+        }
+    }
+
+    let novoSaldo = 1000 + (totalGanho - totalPerdido)
+
+    if (novoSaldo <= 0) {
+        novoSaldo = 1000
+    }
+
+    await patch("users", userId, { balance: novoSaldo })
 }

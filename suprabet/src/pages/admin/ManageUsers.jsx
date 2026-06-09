@@ -5,7 +5,9 @@ import "../../styles/admin.css"
 export default function ManageUsers() {
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
-  const [resettingId, setResettingId] = useState(null)
+  const [editingId, setEditingId] = useState(null)
+  const [editValue, setEditValue] = useState("")
+  const [operation, setOperation] = useState(null)
 
   useEffect(() => {
     loadUsers()
@@ -22,18 +24,55 @@ export default function ManageUsers() {
     }
   }
 
-  async function handleResetBalance(id) {
-    setResettingId(id)
+  function abrirEditar(user, tipo) {
+    setEditingId(user.id)
+    setEditValue(user.balance.toString())
+    setOperation(tipo)
+  }
+
+  function fecharEditar() {
+    setEditingId(null)
+    setEditValue("")
+    setOperation(null)
+  }
+
+  async function salvarAlteracao(userId) {
     try {
-      await patch("users", id, { saldo_ficticio: 0 })
+      const novoValor = parseFloat(editValue)
+      
+      if (isNaN(novoValor) || novoValor < 0) {
+        alert("Informe um valor válido maior ou igual a 0")
+        return
+      }
+
+      await patch("users", userId, { balance: novoValor })
       setUsers(prev =>
-        prev.map(user => (user.id === id ? { ...user, saldo_ficticio: 0 } : user))
+        prev.map(user => (user.id === userId ? { ...user, balance: novoValor } : user))
+      )
+      fecharEditar()
+    } catch (error) {
+      console.error("Erro ao atualizar saldo:", error)
+      alert("Não foi possível atualizar o saldo do usuário.")
+    }
+  }
+
+  async function handleAumentar(user) {
+    abrirEditar(user, "aumentar")
+  }
+
+  async function handleDiminuir(user) {
+    abrirEditar(user, "diminuir")
+  }
+
+  async function handleResetar(userId, currentBalance) {
+    try {
+      await patch("users", userId, { balance: 1000 })
+      setUsers(prev =>
+        prev.map(user => (user.id === userId ? { ...user, balance: 1000 } : user))
       )
     } catch (error) {
       console.error("Erro ao resetar saldo:", error)
       alert("Não foi possível resetar o saldo do usuário.")
-    } finally {
-      setResettingId(null)
     }
   }
 
@@ -44,7 +83,7 @@ export default function ManageUsers() {
       <div className="page-header">
         <div className="page-header-content">
           <h1>Gerenciamento de Jogadores</h1>
-          <p>Lista de usuários com opção para resetar saldo fictício.</p>
+          <p>Controle total dos saldos dos usuários - aumentar, diminuir ou resetar.</p>
         </div>
       </div>
 
@@ -65,7 +104,18 @@ export default function ManageUsers() {
                 <td>{user.name || user.email}</td>
                 <td>{user.email}</td>
                 <td>
-                  R$ {Number(user.saldo_ficticio ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                  {editingId === user.id ? (
+                    <input
+                      type="number"
+                      min="0"
+                      value={editValue}
+                      onChange={(e) => setEditValue(e.target.value)}
+                      autoFocus
+                      style={{ width: "100px" }}
+                    />
+                  ) : (
+                    `R$ ${Number(user.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
+                  )}
                 </td>
                 <td>
                   <span className={`status status-${user.role === "admin" ? "admin" : "active"}`}>
@@ -73,14 +123,49 @@ export default function ManageUsers() {
                   </span>
                 </td>
                 <td>
-                  <button
-                    className="btn btn-secondary btn-reset"
-                    disabled={resettingId === user.id || user.role === "admin"}
-                    onClick={() => handleResetBalance(user.id)}
-                    title="Resetar saldo"
-                  >
-                    {resettingId === user.id ? "Resetando..." : "Resetar Saldo"}
-                  </button>
+                  {editingId === user.id ? (
+                    <div style={{ display: "flex", gap: "5px" }}>
+                      <button
+                        className="btn btn-primary btn-small"
+                        onClick={() => salvarAlteracao(user.id)}
+                      >
+                        Salvar
+                      </button>
+                      <button
+                        className="btn btn-secondary btn-small"
+                        onClick={fecharEditar}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{ display: "flex", gap: "5px" }}>
+                      <button
+                        className="btn btn-success btn-small"
+                        disabled={user.role === "admin"}
+                        onClick={() => handleAumentar(user)}
+                        title="Aumentar saldo"
+                      >
+                        +
+                      </button>
+                      <button
+                        className="btn btn-warning btn-small"
+                        disabled={user.role === "admin"}
+                        onClick={() => handleDiminuir(user)}
+                        title="Diminuir saldo"
+                      >
+                        -
+                      </button>
+                      <button
+                        className="btn btn-secondary btn-small"
+                        disabled={user.role === "admin"}
+                        onClick={() => handleResetar(user.id, user.balance)}
+                        title="Resetar para 1000"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  )}
                 </td>
               </tr>
             ))}

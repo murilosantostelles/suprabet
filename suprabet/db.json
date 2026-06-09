@@ -6,7 +6,7 @@
       "email": "admin@suprabet.com",
       "password": "admin123",
       "role": "admin",
-      "saldo_ficticio": 1000
+      "balance": 0
     },
     {
       "id": "2",
@@ -14,7 +14,7 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 998,
+      "balance": 999990,
       "saldo_ficticio": 0
     },
     {
@@ -23,8 +23,7 @@
       "password": "1234566",
       "role": "user",
       "balance": 1000,
-      "id": "kOcBew4YkZI",
-      "saldo_ficticio": 0
+      "id": "kOcBew4YkZI"
     }
   ],
   "events": [
@@ -150,28 +149,6 @@
       "payout": null,
       "createdAt": "2026-06-03T19:22:42.629Z",
       "id": "cBwVSXTSNys"
-    },
-    {
-      "userId": "2",
-      "eventId": "TForFwwvTNc",
-      "option": "Botafogo vence",
-      "odd": 10.5,
-      "amount": 1,
-      "status": "pending",
-      "payout": null,
-      "createdAt": "2026-06-08T14:56:42.427Z",
-      "id": "3Q-hkFjUSiE"
-    },
-    {
-      "userId": "2",
-      "eventId": "TForFwwvTNc",
-      "option": "Botafogo vence",
-      "odd": 10.5,
-      "amount": 1,
-      "status": "pending",
-      "payout": null,
-      "createdAt": "2026-06-08T14:56:43.539Z",
-      "id": "5_P2GWrvT_0"
     }
   ],
   "achievements": [

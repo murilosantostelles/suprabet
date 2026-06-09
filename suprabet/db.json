@@ -5,8 +5,8 @@
       "name": "Admin",
       "email": "admin@suprabet.com",
       "password": "admin123",
-      "role": "admin",
-      "balance": 1000
+      "role": "admin"
+      
     },
     {
       "id": "2",

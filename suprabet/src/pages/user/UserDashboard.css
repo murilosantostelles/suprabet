@@ -429,21 +429,18 @@
 }
 
 /* Responsivo */
-@media (max-width: 768px) {
+
+/* Tablet */
+@media (max-width: 1024px) {
     .dashboard-titulo {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
     }
 
     .eventos-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1rem;
     }
 
-    .modal {
-        padding: 1.25rem;
-    }
-}
-
-@media (max-width: 480px) {
     .filtro-esportes {
         gap: 6px;
     }
@@ -452,9 +449,277 @@
         padding: 5px 12px;
         font-size: 12px;
     }
+}
+
+/* Tablet/Mobile */
+@media (max-width: 768px) {
+    .dashboard-titulo {
+        font-size: 1.4rem;
+    }
+
+    .dashboard {
+        width: 100%;
+    }
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .evento-card {
+        padding: 1rem;
+        gap: 0.75rem;
+    }
 
     .evento-card-header {
         flex-direction: column;
         align-items: flex-start;
+        gap: 6px;
+    }
+
+    .evento-titulo {
+        font-size: 1rem;
+    }
+
+    .badge-esporte {
+        font-size: 10px;
+        padding: 2px 8px;
+    }
+
+    .opcoes-lista {
+        gap: 6px;
+    }
+
+    .opcao-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .modal {
+        padding: 1.25rem;
+        max-width: 90%;
+    }
+
+    .modal-titulo {
+        font-size: 1rem;
+    }
+
+    .modal-info {
+        padding: 0.75rem;
+        gap: 10px;
+    }
+
+    .modal-acoes {
+        gap: 8px;
+    }
+
+    .btn-cancelar,
+    .btn-apostar {
+        padding: 9px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .dashboard-titulo {
+        font-size: 1.2rem;
+        margin: 0 0 2px;
+    }
+
+    .dashboard-subtitulo {
+        font-size: 0.8rem;
+    }
+
+    .filtro-esportes {
+        gap: 4px;
+        margin-bottom: 1rem;
+    }
+
+    .filtro-btn {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .evento-card {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .evento-card-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .badge-esporte {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+
+    .evento-data {
+        font-size: 11px;
+        gap: 3px;
+    }
+
+    .evento-titulo {
+        font-size: 0.95rem;
+    }
+
+    .opcoes-lista {
+        gap: 5px;
+    }
+
+    .opcao-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .opcao-label {
+        font-size: 13px;
+    }
+
+    .opcao-odd {
+        font-size: 13px;
+    }
+
+    .modal-overlay {
+        padding: 1rem;
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 100%;
+        padding: 1rem;
+        max-height: 90vh;
+    }
+
+    .modal-titulo {
+        font-size: 0.95rem;
+    }
+
+    .modal-info {
+        padding: 0.5rem;
+        gap: 8px;
+    }
+
+    .modal-info-label {
+        font-size: 10px;
+    }
+
+    .modal-info-valor {
+        font-size: 13px;
+    }
+
+    .modal-campo-label {
+        font-size: 12px;
+    }
+
+    .modal-input {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .modal-input-prefix {
+        padding: 0 8px;
+        font-size: 12px;
+        height: 38px;
+    }
+
+    .modal-retorno {
+        padding: 8px 12px;
+    }
+
+    .modal-retorno-label {
+        font-size: 12px;
+    }
+
+    .modal-retorno-valor {
+        font-size: 14px;
+    }
+
+    .modal-acoes {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn-cancelar,
+    .btn-apostar {
+        flex: 1;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .estado-centro {
+        padding: 2rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .estado-texto,
+    .estado-erro {
+        font-size: 0.9rem;
+    }
+
+    .btn-tentar {
+        padding: 6px 16px;
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .dashboard-titulo {
+        font-size: 1rem;
+    }
+
+    .dashboard-subtitulo {
+        font-size: 0.75rem;
+    }
+
+    .filtro-esportes {
+        gap: 3px;
+        margin-bottom: 0.75rem;
+    }
+
+    .filtro-btn {
+        padding: 3px 8px;
+        font-size: 10px;
+    }
+
+    .evento-card {
+        padding: 0.5rem;
+        gap: 0.4rem;
+    }
+
+    .evento-titulo {
+        font-size: 0.9rem;
+    }
+
+    .opcao-btn {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .modal {
+        padding: 0.75rem;
+    }
+
+    .modal-titulo {
+        font-size: 0.9rem;
+    }
+
+    .modal-info {
+        padding: 0.5rem;
+        gap: 6px;
+    }
+
+    .btn-cancelar,
+    .btn-apostar {
+        padding: 8px;
+        font-size: 11px;
     }
 }

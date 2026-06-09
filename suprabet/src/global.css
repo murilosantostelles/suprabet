@@ -99,6 +99,36 @@ img {
   padding: 1.5rem;
 }
 
+/* Mobile Responsivo */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  h3 { font-size: 16px; }
+  h4 { font-size: 14px; }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

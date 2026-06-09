@@ -91,12 +91,10 @@
   padding: 13px;
 }
 
-
 .btn-login.loading .btn-text,
 .btn-login.loading .btn-icon {
   display: none;
 }
-
 
 .demo-info {
   margin-top: 1.5rem;
@@ -148,6 +146,93 @@
 .login-register button {
   background: none;
   border: none;
+  color: var(--green);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .15s;
+}
+
+.login-register button:hover {
+  text-decoration-color: var(--green);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .login-page {
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .login-header h1 {
+    font-size: 36px;
+  }
+
+  .login-card {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .login-page {
+    padding: 1rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .login-header h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .login-header p {
+    font-size: 12px;
+  }
+
+  .login-card {
+    max-width: 100%;
+  }
+
+  .form-group {
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    font-size: 12px;
+  }
+
+  .input-wrap .input {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn-login {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .demo-info {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    gap: 3px;
+  }
+
+  .demo-info .demo-title,
+  .demo-info .demo-creds,
+  .demo-creds button,
+  .login-register {
+    font-size: 11px;
+  }
+
+  .login-register {
+    margin-top: 0.75rem;
+    gap: 4px;
+  }
+}
   color: var(--green);
   font-size: 13px;
   font-family: 'Inter', sans-serif;

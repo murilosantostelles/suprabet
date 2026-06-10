@@ -5,6 +5,12 @@ export async function getAll(resource) {
   return res.json()
 }
 
+export async function getFiltered(resource, params) {
+  const query = new URLSearchParams(params).toString()
+  const res = await fetch(`${BASE_URL}/${resource}?${query}`)
+  return res.json()
+}
+
 export async function getById(resource, id) {
   const res = await fetch(`${BASE_URL}/${resource}/${id}`)
   return res.json()

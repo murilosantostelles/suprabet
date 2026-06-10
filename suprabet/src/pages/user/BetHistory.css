@@ -1,0 +1,224 @@
+.historico {
+    width: 100%;
+}
+
+/* Header */
+.historico-header {
+    margin-bottom: 1.75rem;
+}
+
+.historico-titulo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 4px;
+}
+
+.historico-subtitulo {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Cards de resumo */
+.resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.resumo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resumo-card--ganhou {
+    border-color: rgba(57, 255, 20, 0.2);
+    background: rgba(57, 255, 20, 0.04);
+}
+
+.resumo-card--perdeu {
+    border-color: rgba(255, 77, 77, 0.2);
+    background: rgba(255, 77, 77, 0.04);
+}
+
+.resumo-card--lucro {
+    border-color: rgba(57, 255, 20, 0.2);
+    background: rgba(57, 255, 20, 0.04);
+}
+
+.resumo-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.resumo-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.resumo-valor.ganhou {
+    color: var(--green);
+}
+
+.resumo-valor.perdeu {
+    color: #ff4d4d;
+}
+
+/* Estados */
+.estado-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+}
+
+.estado-texto {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.estado-erro {
+    color: #ff4d4d;
+    font-size: 0.95rem;
+}
+
+/* Tabela */
+.tabela-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela thead tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.tabela th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.tabela tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.tabela tbody tr:last-child {
+    border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tabela td {
+    padding: 14px 16px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.td-odd {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* Badges de status */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-ganhou {
+    background: rgba(57, 255, 20, 0.12);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    color: var(--green);
+}
+
+.badge-perdeu {
+    background: rgba(255, 77, 77, 0.12);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    color: #ff4d4d;
+}
+
+.badge-pendente {
+    background: rgba(255, 170, 0, 0.12);
+    border: 1px solid rgba(255, 170, 0, 0.3);
+    color: #ffaa00;
+}
+
+/* Resultado */
+.resultado-ganhou {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.resultado-perdeu {
+    color: #ff4d4d;
+    font-weight: 600;
+}
+
+.resultado-pendente {
+    color: var(--muted);
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+    .resumo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .historico-titulo {
+        font-size: 1.4rem;
+    }
+
+    .resumo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .resumo-valor {
+        font-size: 1.2rem;
+    }
+
+    .tabela th,
+    .tabela td {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resumo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

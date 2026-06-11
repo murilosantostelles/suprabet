@@ -13,7 +13,7 @@
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 653
+      "balance": 654
     },
     {
       "name": "Vinicius Raone dos Passos",
@@ -129,12 +129,12 @@
       "title": "Mexico x Africa do Sul",
       "sport": "Futebol",
       "date": "2026-06-11T16:00",
-      "status": "open",
+      "status": "closed",
       "options": [
         {
           "label": "Mexico Vence",
           "odd": 1.5,
-          "status": "pending"
+          "status": "won"
         },
         {
           "label": "Africa do Sul Vence",
@@ -144,11 +144,46 @@
         {
           "label": "+1.5 gols",
           "odd": 1.4,
+          "status": "won"
+        }
+      ],
+      "result": "2-0",
+      "id": "DlS6kDHO2yU"
+    },
+    {
+      "title": "Brasil x Marrocos",
+      "sport": "Futebol",
+      "date": "2026-06-13T19:00",
+      "status": "open",
+      "options": [
+        {
+          "label": "Brasil Vence",
+          "odd": 1.4,
+          "status": "pending"
+        },
+        {
+          "label": "Marrocos Vence",
+          "odd": 2.45,
+          "status": "pending"
+        },
+        {
+          "label": "Endrick Marca Gol",
+          "odd": 5,
+          "status": "pending"
+        },
+        {
+          "label": "Neymar joga",
+          "odd": 20,
+          "status": "pending"
+        },
+        {
+          "label": "Diferença de gols -> 2",
+          "odd": 8.3,
           "status": "pending"
         }
       ],
       "result": null,
-      "id": "DlS6kDHO2yU"
+      "id": "ARpYcCZDJp4"
     }
   ],
   "bets": [
@@ -245,10 +280,21 @@
       "option": "+1.5 gols",
       "odd": 1.4,
       "amount": 5,
-      "status": "pending",
-      "payout": null,
+      "status": "won",
+      "payout": 7,
       "createdAt": "2026-06-10T23:14:54.390Z",
       "id": "MA2bTY3Pap8"
+    },
+    {
+      "userId": "2",
+      "eventId": "DlS6kDHO2yU",
+      "option": "Mexico Vence",
+      "odd": 1.5,
+      "amount": 6,
+      "status": "won",
+      "payout": 9,
+      "createdAt": "2026-06-11T21:02:18.054Z",
+      "id": "5H4LxSQ7sZU"
     }
   ],
   "achievements": [

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { getById, patch } from "../../services/api"
+import { getById, getFiltered, patch } from "../../services/api"
+import { getUserById, updateUserBalance } from "../../services/usersServices"
 import "../../styles/admin.css"
 
 function parseScore(result) {
@@ -38,18 +39,10 @@ function evaluateOption(option, home, away, title) {
   const homeWins = home > away
   const awayWins = away > home
   if (label.includes("ganha") || label.includes("vence") || label.includes("venceu")) {
-    if (leftTeam && label.includes(leftTeam)) {
-      return homeWins ? "won" : "lost"
-    }
-    if (rightTeam && label.includes(rightTeam)) {
-      return awayWins ? "won" : "lost"
-    }
-    if (label.includes("casa") || label.includes("mandante")) {
-      return homeWins ? "won" : "lost"
-    }
-    if (label.includes("visitante") || label.includes("fora")) {
-      return awayWins ? "won" : "lost"
-    }
+    if (leftTeam && label.includes(leftTeam)) return homeWins ? "won" : "lost"
+    if (rightTeam && label.includes(rightTeam)) return awayWins ? "won" : "lost"
+    if (label.includes("casa") || label.includes("mandante")) return homeWins ? "won" : "lost"
+    if (label.includes("visitante") || label.includes("fora")) return awayWins ? "won" : "lost"
   }
 
   if (label.includes("over") || label.includes("mais")) {
@@ -71,6 +64,39 @@ function evaluateOption(option, home, away, title) {
   return "pending"
 }
 
+// Processa todas as apostas do evento após o resultado ser salvo
+async function processarApostasDoEvento(eventId, opcoes) {
+  // Busca todas as bets deste evento
+  const bets = await getFiltered("bets", { eventId })
+
+  await Promise.all(
+    bets.map(async (bet) => {
+      // Encontra a opção correspondente à aposta do usuário
+      const opcao = opcoes.find(
+        (o) => o.label.toLowerCase() === bet.option.toLowerCase()
+      )
+
+      const statusOpcao = opcao?.status || "pending"
+
+      if (statusOpcao === "won") {
+        const payout = Number(bet.amount) * Number(bet.odd)
+
+        // Atualiza a bet para vencedora
+        await patch("bets", bet.id, { status: "won", payout })
+
+        // Busca saldo atual do usuário e credita o prêmio
+        const usuario = await getUserById(bet.userId)
+        const novoSaldo = Number(usuario.balance) + payout
+        await updateUserBalance(bet.userId, novoSaldo)
+
+      } else if (statusOpcao === "lost") {
+        // Atualiza a bet para perdedora
+        await patch("bets", bet.id, { status: "lost", payout: 0 })
+      }
+    })
+  )
+}
+
 export default function EventResult() {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -79,6 +105,7 @@ export default function EventResult() {
   const [scoreHome, setScoreHome] = useState(0)
   const [scoreAway, setScoreAway] = useState(0)
   const [editingOdds, setEditingOdds] = useState(false)
+  const [processando, setProcessando] = useState(false)
 
   useEffect(() => {
     loadEvent()
@@ -119,19 +146,29 @@ export default function EventResult() {
     const newOptions = applyAutoEvaluation(scoreHome, scoreAway, event.options)
 
     try {
+      setProcessando(true)
+
+      // 1. Atualiza o evento com resultado e status das odds
       await patch("events", id, {
         status: "closed",
         result: resultString,
         options: newOptions,
       })
+
       setEvent(prev => ({
         ...prev,
         status: "closed",
         result: resultString,
         options: newOptions,
       }))
+
+      // 2. Processa as apostas: atualiza bets e credita saldo dos vencedores
+      await processarApostasDoEvento(id, newOptions)
+
     } catch (error) {
       console.error("Erro ao salvar resultado:", error)
+    } finally {
+      setProcessando(false)
     }
   }
 
@@ -143,10 +180,7 @@ export default function EventResult() {
     )
     try {
       await patch("events", id, { options: updated })
-      setEvent(prev => ({
-        ...prev,
-        options: updated,
-      }))
+      setEvent(prev => ({ ...prev, options: updated }))
     } catch (error) {
       console.error("Erro ao atualizar status da odd:", error)
     }
@@ -158,10 +192,7 @@ export default function EventResult() {
         idx === optionIndex ? { ...opt, odd: newOdd } : opt
       )
       await patch("events", id, { options: newOptions })
-      setEvent(prev => ({
-        ...prev,
-        options: newOptions,
-      }))
+      setEvent(prev => ({ ...prev, options: newOptions }))
     } catch (error) {
       console.error("Erro ao atualizar odd:", error)
     }
@@ -256,8 +287,12 @@ export default function EventResult() {
             </div>
           </div>
           <p>Placar atual: <strong>{score}</strong></p>
-          <button className="btn btn-primary" onClick={handleSaveResult}>
-            Salvar Resultado e Avaliar Odds
+          <button
+            className="btn btn-primary"
+            onClick={handleSaveResult}
+            disabled={processando}
+          >
+            {processando ? "Processando apostas..." : "Salvar Resultado e Avaliar Odds"}
           </button>
         </div>
 

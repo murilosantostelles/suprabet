@@ -1,4 +1,5 @@
-import { getAll, post, patch } from "./api"
+import { getAll, post, patch, getFiltered } from "./api"
+import { verificarConquistas } from "./achievementsService"
 
 
 export async function getBetsByUser(userId) {
@@ -27,7 +28,13 @@ export async function placeBet({ userId, eventId, option, odd, amount, updateBal
     const novoSaldo = currentBalance - amount
     await updateBalance(novoSaldo)
 
+
+    // Verifica conquistas após a aposta     
+    const betsAtualizadas = await getBetsByUser(userId)
+    await verificarConquistas(userId, betsAtualizadas)
+
     return betSalva
+
 }
 
 

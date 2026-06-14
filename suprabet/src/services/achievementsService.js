@@ -1,6 +1,6 @@
 import { getAll, getFiltered, post } from "./api"
 
-// Calcula o valor atual de progresso do usuário para uma conquista
+// calcula o valor atual de progresso do usuário para uma conquista
 function calcularValorAtual(achievement, bets) {
     switch (achievement.type) {
         case "total_bets":
@@ -27,17 +27,17 @@ function calcularValorAtual(achievement, bets) {
     }
 }
 
-// Busca todas as conquistas disponíveis
+// busca todas as conquistas disponíveis
 export async function getAllAchievements() {
     return await getAll("achievements")
 }
 
-// Busca conquistas já desbloqueadas pelo usuário
+// busca conquistas já desbloqueadas pelo usuário
 export async function getUserAchievements(userId) {
     return await getFiltered("userAchievements", { userId })
 }
 
-// Verifica e desbloqueia conquistas com base nas apostas do usuário
+// verifica e desbloqueia conquistas com base nas apostas do usuário
 export async function verificarConquistas(userId, bets) {
     const [todasConquistas, conquistasDoUsuario] = await Promise.all([
         getAllAchievements(),
@@ -69,7 +69,7 @@ export async function verificarConquistas(userId, bets) {
     return novasConquistas
 }
 
-// Monta o array completo de conquistas com progresso para a tela
+// monta o array completo de conquistas com progresso para a tela
 export async function getAchievementsComProgresso(userId, bets) {
     const [todasConquistas, conquistasDoUsuario] = await Promise.all([
         getAllAchievements(),

@@ -1127,6 +1127,36 @@
       "achievementId": "1",
       "unlockedAt": "2026-06-14T17:32:45.386Z",
       "id": "cXT-FkyP--I"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-14T17:39:10.201Z",
+      "id": "TR0j-qv6gG0"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-14T17:39:10.205Z",
+      "id": "csF8sos2zzU"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-14T17:39:10.240Z",
+      "id": "Bv9uL3qhswQ"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-14T17:39:10.243Z",
+      "id": "LtfbJ_DwLec"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-14T17:39:10.246Z",
+      "id": "mK4mPk4zJ8M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

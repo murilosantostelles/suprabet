@@ -8,19 +8,19 @@
       "role": "admin"
     },
     {
-      "id": "2",
       "name": "João Silva",
       "email": "joao@email.com",
       "password": "123456",
       "role": "user",
-      "balance": 651.5
+      "balance": 651.5,
+      "id": "2"
     },
     {
       "name": "Vinicius Raone dos Passos",
       "email": "viniciusraone123@gmail.com",
       "password": "1234566",
       "role": "user",
-      "balance": 490,
+      "balance": 390,
       "id": "kOcBew4YkZI"
     },
     {
@@ -403,6 +403,17 @@
       "payout": null,
       "createdAt": "2026-06-14T17:32:45.336Z",
       "id": "rMYYiZYpOmA"
+    },
+    {
+      "userId": "kOcBew4YkZI",
+      "eventId": "2KxFepRydMI",
+      "option": "Botafogo vence",
+      "odd": 1.7,
+      "amount": 100,
+      "status": "pending",
+      "payout": null,
+      "createdAt": "2026-06-16T01:21:49.759Z",
+      "id": "O0WQs9WU6vo"
     }
   ],
   "achievements": [
@@ -1157,6 +1168,156 @@
       "achievementId": "8",
       "unlockedAt": "2026-06-14T17:39:10.246Z",
       "id": "mK4mPk4zJ8M"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-16T01:20:37.662Z",
+      "id": "YzAPpde6Y6c"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-16T01:20:37.669Z",
+      "id": "BgWO-1OZz5M"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-16T01:20:37.673Z",
+      "id": "dsnYM9V7oMI"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-16T01:20:37.678Z",
+      "id": "fHn22xvCV4U"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-16T01:20:37.681Z",
+      "id": "XPvbAFrKecI"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-16T01:20:42.149Z",
+      "id": "ZYirp5v1Qmg"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-16T01:20:42.154Z",
+      "id": "EaOjH677r4o"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-16T01:20:42.159Z",
+      "id": "YFlNjEm0vpo"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-16T01:20:42.163Z",
+      "id": "Uuwjy1XndzM"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-16T01:20:42.171Z",
+      "id": "i72myspPAes"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-16T01:22:34.944Z",
+      "id": "3fzjB_H5uuw"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-16T01:22:34.949Z",
+      "id": "_vnXBeIFwBA"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-16T01:22:34.953Z",
+      "id": "73eA9dOz-bk"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-16T01:22:34.957Z",
+      "id": "3mMOVYtpBVk"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-16T01:22:34.961Z",
+      "id": "hC12_biOUn8"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-16T01:23:45.167Z",
+      "id": "M_maGw9njKc"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-16T01:23:45.172Z",
+      "id": "gXHMSKdBLGc"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-16T01:23:45.176Z",
+      "id": "Dsn74kgCdRM"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-16T01:23:45.180Z",
+      "id": "TEzreE-_t0E"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-16T01:23:45.184Z",
+      "id": "e_TLUUQlcqo"
+    },
+    {
+      "userId": "2",
+      "achievementId": "1",
+      "unlockedAt": "2026-06-16T01:23:48.160Z",
+      "id": "5uO2knMtfV0"
+    },
+    {
+      "userId": "2",
+      "achievementId": "2",
+      "unlockedAt": "2026-06-16T01:23:48.164Z",
+      "id": "qLEWBXj-CUo"
+    },
+    {
+      "userId": "2",
+      "achievementId": "4",
+      "unlockedAt": "2026-06-16T01:23:48.168Z",
+      "id": "FGXePzDK1TQ"
+    },
+    {
+      "userId": "2",
+      "achievementId": "7",
+      "unlockedAt": "2026-06-16T01:23:48.172Z",
+      "id": "pOT7-Tad14k"
+    },
+    {
+      "userId": "2",
+      "achievementId": "8",
+      "unlockedAt": "2026-06-16T01:23:48.177Z",
+      "id": "m7_8u2iMd40"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -5,7 +5,6 @@ import ProtectedRoute from "./components/ProtectedRoute"
 import Login from "./pages/auth/Login"
 import Register from "./pages/auth/Register"
 
-import AdminDashboard from "./pages/admin/AdminDashboard"
 import ManageEvents from "./pages/admin/ManageEvents"
 import EventResult from "./pages/admin/EventResult"
 

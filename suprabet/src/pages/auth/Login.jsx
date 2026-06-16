@@ -37,8 +37,8 @@ export default function Login() {
 
   function fillUser(e) {
     e.preventDefault()
-    setEmail("joao@email.com")
-    setPassword("123456")
+    setEmail("viniciusraone123@gmail.com")
+    setPassword("1234566")
     setError("")
   }
 
@@ -120,7 +120,7 @@ export default function Login() {
         <div className="demo-info">
           <span className="demo-title">Credenciais de demonstração:</span>
           <span className="demo-creds">
-            User: <button onClick={fillUser}>joao@email.com / 123456</button>
+            User: <button onClick={fillUser}>viniciusraone123@gmail.com / 1234566</button>
             &nbsp;|&nbsp;
             Admin: <button onClick={fillAdmin}>admin / admin123</button>
           </span>

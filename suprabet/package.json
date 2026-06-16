@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "json-server --watch db.json --port 7777"
+    "server": "json-server --watch db.json --port 7777",
+    "start": "node server.js"
   },
   "dependencies": {
     "react": "^19.2.6",

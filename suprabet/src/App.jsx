@@ -38,7 +38,7 @@ export default function App() {
 
             <Route element={<ProtectedRoute role="admin" />}>
               <Route element={<AdminLayout />}>
-                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin" element={<ManageEvents  />} />
                 <Route path="/admin/events" element={<ManageEvents />} />
                 <Route path="/admin/events/:id/result" element={<EventResult />} />
                 <Route path="/admin/users" element={<ManageUsers />} />

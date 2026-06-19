@@ -217,6 +217,48 @@
     }
 }
 
+@media (max-width: 640px) {
+    .historico-titulo {
+        font-size: 1.2rem;
+    }
+
+    .historico-subtitulo {
+        font-size: 0.8rem;
+    }
+
+    .resumo-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .resumo-card {
+        padding: 1rem;
+    }
+
+    .resumo-valor {
+        font-size: 1.1rem;
+    }
+
+    .tabela-wrapper {
+        border-radius: var(--radius-sm);
+    }
+
+    .tabela th {
+        padding: 10px 8px;
+        font-size: 10px;
+    }
+
+    .tabela td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .badge-status {
+        padding: 3px 7px;
+        font-size: 11px;
+    }
+}
+
 @media (max-width: 480px) {
     .resumo-grid {
         grid-template-columns: 1fr 1fr;
